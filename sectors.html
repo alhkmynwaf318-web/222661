@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قطاعات وزارة الداخلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #0d1117; color: white; }
+        .card-bg { background-color: #161b22; border: 1px solid #30363d; transition: all 0.3s ease; }
+        .inner-card { background-color: #1c2128; border: 1px solid #30363d; }
+        .status-closed { background-color: #7f1d1d; color: #f87171; border: 1px solid #991b1b; }
+        .active-card { border-color: #065f46; background-color: #0d1117; }
+    </style>
+</head>
+<body class="p-4 pb-20">
+
+    <!-- Header -->
+    <nav class="flex justify-between items-center mb-8">
+        <div class="flex items-center gap-4">
+            <button class="text-2xl">☰</button>
+            <div class="relative bg-gray-800 p-2 rounded-lg">
+                <span class="absolute -top-1 -right-1 bg-green-500 text-[10px] rounded-full px-1.5 font-bold">4</span>
+                <span class="text-lg">🔔</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="font-bold">وزارة الداخلية</span>
+            <div class="w-8 h-8 border-2 border-green-500 rounded flex items-center justify-center">
+                <div class="w-4 h-5 border-2 border-green-500 rounded-sm"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sectors List -->
+    <div class="space-y-4" x-data="{ selected: null }">
+        
+        <!-- مصفوفة البيانات لمحاكاة جميع القطاعات بنفس النمط -->
+        <template x-for="(sector, index) in [
+            { id: 1, name: 'رئاسة المباحث العامة', desc: 'قطاع عام', icon: '🛡️', color: 'green' },
+            { id: 2, name: 'التدريبات العسكرية', desc: 'التدريبات العسكرية هي دورة...', icon: '⚔️', color: 'blue' },
+            { id: 3, name: 'رئاسة الحرس الملكي', desc: 'رئاسة الحرس الملكي هي...', icon: '👑', color: 'green' },
+            { id: 4, name: 'الشؤون العسكرية', desc: 'قسم خاص بدورة للشؤون...', icon: '🎖️', color: 'green' },
+            { id: 5, name: 'التحقيقات العسكرية', desc: 'قسم خاص للتحقيق مع...', icon: '🔍', color: 'green' },
+            { id: 6, name: 'الصاعقة', desc: 'يعتبر من أهم وأقوى الدورات...', icon: '⚡', color: 'yellow' }
+        ]" :key="index">
+            
+            <div class="card-bg rounded-3xl overflow-hidden" :class="selected == sector.id ? 'active-card border-2' : 'opacity-90'">
+                <!-- رأس البطاقة (الذي يتم الضغط عليه) -->
+                <div class="p-4 flex items-center justify-between cursor-pointer" @click="selected = (selected == sector.id ? null : sector.id)">
+                    <div class="flex items-center gap-4">
+                        <span class="text-gray-500 text-sm transition-transform" :class="selected == sector.id ? 'rotate-180 text-green-500' : ''">⌵</span>
+                        <div>
+                            <h3 class="font-bold text-lg" x-text="sector.name"></h3>
+                            <p class="text-xs text-gray-400" x-text="sector.desc"></p>
+                        </div>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-opacity-20 border flex items-center justify-center text-2xl"
+                         :class="`bg-${sector.color}-900 border-${sector.color}-800`"
+                         x-text="sector.icon">
+                    </div>
+                </div>
+
+                <!-- محتوى القائمة المنسدلة (التفاصيل) -->
+                <div x-show="selected == sector.id" x-collapse class="p-4 pt-0 space-y-4">
+                    <!-- صف الأزرار الأول -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="inner-card rounded-2xl p-4 relative flex flex-col items-center justify-center gap-2">
+                            <span class="absolute top-2 left-2 status-closed text-[10px] px-2 py-0.5 rounded-full">مغلق 🔒</span>
+                            <span class="text-2xl">👤+</span>
+                            <span class="text-sm font-medium">التقديم</span>
+                        </div>
+                        <div class="inner-card rounded-2xl p-4 relative flex flex-col items-center justify-center gap-2">
+                            <span class="absolute top-2 left-2 status-closed text-[10px] px-2 py-0.5 rounded-full">مغلق 🔒</span>
+                            <span class="text-2xl text-yellow-500">📄</span>
+                            <span class="text-sm font-medium">الشكاوي</span>
+                        </div>
+                    </div>
+
+                    <!-- صف الأزرار الثاني -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="inner-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2">
+                            <span class="text-2xl text-blue-400">👥</span>
+                            <span class="text-sm font-medium">الأعضاء</span>
+                        </div>
+                        <div class="inner-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2">
+                            <span class="text-2xl text-purple-400">🖼️</span>
+                            <span class="text-sm font-medium">الشعار</span>
+                        </div>
+                    </div>
+
+                    <!-- نبذة -->
+                    <div class="inner-card rounded-2xl p-4 flex items-center justify-center gap-4">
+                        <span class="text-xl text-cyan-400">ℹ️</span>
+                        <span class="text-sm font-medium">نبذة عن القطاع</span>
+                    </div>
+
+                    <!-- الأنظمة -->
+                    <div class="border border-green-900/50 rounded-2xl p-3 flex items-center justify-between bg-green-950/10">
+                        <span class="text-green-500">⌵</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-green-500 text-sm font-medium">الأنظمة واللوائح</span>
+                            <span class="text-green-500">📜</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </div>
+
+    <!-- Bottom Navigation Sim (Optional) -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-white/20 rounded-full"></div>
+
+</body>
+</html>
